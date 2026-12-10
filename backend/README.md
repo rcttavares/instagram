@@ -38,23 +38,28 @@ Post images are uploaded to [Cloudinary](https://cloudinary.com/console) instead
 
 ### MongoDB
 
-For local development, run MongoDB via Docker instead of depending on an Atlas cluster (Atlas free-tier clusters auto-pause after 30 days of inactivity):
+For local development, run MongoDB on your machine instead of depending on an Atlas cluster (Atlas free-tier clusters auto-pause after 30 days of inactivity). On macOS, with Homebrew:
 
 ```bash
-docker compose up -d
+brew tap mongodb/brew
+brew trust mongodb/brew   # newer Homebrew versions refuse untrusted taps
+brew install mongodb-community
+brew services start mongodb-community
 ```
 
-This starts a `mongo:7` container on `localhost:27017` with data persisted in a named volume. To use Atlas instead, set `MONGO_URL` to your Atlas connection string (see `.env.example`).
+This serves MongoDB on `localhost:27017`. Alternatively, `docker compose up -d` starts a `mongo:7` container on the same port, with data persisted in a named volume. To use Atlas instead, set `MONGO_URL` to your Atlas connection string (see `.env.example`).
 
 ## Main routes
 
 - `GET /posts`
 - `POST /posts`
 - `POST /posts/:id/like`
+- `PUT /posts/:id`
+- `DELETE /posts/:id`
 
 ## Notes
 
 - The server runs by default at `http://localhost:3333`.
-- If MongoDB Atlas is not reachable, the backend exits with a connection error.
+- If MongoDB is not reachable (local or Atlas), the backend exits with a connection error.
 - Socket.IO is used to update the feed in real time.
 - Post images are uploaded straight to Cloudinary (see above); the `image` field stores the Cloudinary URL.
