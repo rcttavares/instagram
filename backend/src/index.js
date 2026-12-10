@@ -36,7 +36,6 @@ server.listen(port, () => {
 
 mongoose
   .connect(process.env.MONGO_URL, {
-    useNewUrlParser: true,
     serverSelectionTimeoutMS: 10000,
   })
   .then(() => console.log('MongoDB connected'))
