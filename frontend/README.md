@@ -25,10 +25,10 @@ npm run preview   # serve the build locally
 
 The frontend needs the backend running: see [`backend/README.md`](../backend/README.md) for MongoDB, `.env`, and Cloudinary setup.
 
-By default it consumes the API at `http://localhost:3333`. To point to another backend, create a `.env` file in `frontend/`:
+By default it consumes the API at `http://localhost:3333`, so no `.env` is needed when the backend runs locally. To point to another backend, create a `.env` file in `frontend/`:
 
 ```env
-VITE_API_URL=http://localhost:3333
+VITE_API_URL=https://your-backend.example.com
 ```
 
 `VITE_API_URL` is read at build time, so restart `npm run dev` (or rebuild) after changing it.

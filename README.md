@@ -75,7 +75,7 @@ npm install
 npm run dev
 ```
 
-The app opens at `http://localhost:3000` and talks to the API at `http://localhost:3333`. To use another backend, create `frontend/.env` with `VITE_API_URL=<backend URL>`.
+The app opens at `http://localhost:3000` and talks to the API at `http://localhost:3333` by default, so no `frontend/.env` is needed for local development. Only to use another backend, create `frontend/.env` with `VITE_API_URL=<backend URL>`.
 
 ## API
 
